@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Water Availability Dashboard</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 25px;
+    background: #eff8ff;
+    color: #075985;
+}
+.container {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0002;
+}
+h1 { text-align: center; color: #087cae; }
+label { display: block; margin-top: 12px; }
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    box-sizing: border-box;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
+}
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+button:disabled { opacity: 0.6; }
+.result {
+    margin-top: 20px;
+    padding: 18px;
+    background: #e0f2fe;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Smart Water Availability</h1>
+<h3>District Water Prediction</h3>
+
+<label>District Name</label>
+<input id="district" value="Mayiladuthurai">
+
+<label>Rainfall (mm)</label>
+<input id="rainfall" type="number" value="850">
+
+<label>Groundwater Level (m)</label>
+<input id="groundwater" type="number" value="12">
+
+<label>Water Storage (%)</label>
+<input id="storage" type="number" value="75">
+
+<label>Water Demand (MLD)</label>
+<input id="demand" type="number" value="100">
+
+<button type="button" id="predictBtn" onclick="predictWater()">
+    Predict Water Availability
+</button>
+
+<div id="result" class="result">
+Prediction result will display here.
+</div>
+</div>
+
+
+
+<div class="container">
+<h2>Prediction History</h2>
+<button onclick="loadHistory()">View History</button>
+<div id="history" class="result">History will display here.</div>
+</div>
+
+<div class="container">
+<h2>💧 Water Assistant Chatbot</h2>
+<div id="chatMessages" class="result">
+Bot: Hello! Ask me about water availability.
+</div>
+<input id="chatQuestion" placeholder="Type your question...">
+<button onclick="sendChat()">Send</button>
+</div>
+
+<script>
+ const API_URL = "http://127.0.0.1:8000";
+
+
+async function predictWater() {
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+    result.textContent = "Loading...";
+
+    const data = {
+        district: document.getElementById("district").value,
+        rainfall: Number(document.getElementById("rainfall").value),
+        groundwater: Number(document.getElementById("groundwater").value),
+        storage: Number(document.getElementById("storage").value),
+        demand: Number(document.getElementById("demand").value)
+    };
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        if (!response.ok) {
+            throw new Error("Prediction failed");
+        }
+
+        const output = await response.json();
+result.style.display = "block";
+        result.innerHTML = `
+            <h3>Prediction Result</h3>
+            <p>District: ${output.district}</p>
+            <p>Water Availability: ${output.predicted_availability}%</p>
+            <p>Water Status: ${output.water_status}</p>
+            <p>Scarcity Risk: ${output.scarcity_risk}</p>
+            <p>Explanation: ${output.explanation}</p>
+            <p>Suggestion: ${output.suggestion}</p>
+        `;
+
+    } catch (error) {
+        result.textContent = "Error: " + error.message;
+    }
+}
+
+async function predictWater() {
+    const result = document.getElementById("result");
+    const button = document.getElementById("predictBtn");
+
+    const data = {
+        district: document.getElementById("district").value,
+        rainfall: Number(document.getElementById("rainfall").value),
+        groundwater: Number(document.getElementById("groundwater").value),
+        storage: Number(document.getElementById("storage").value),
+        demand: Number(document.getElementById("demand").value)
+    };
+
+    button.disabled = true;
+    button.textContent = "Predicting...";
+    result.style.display = "block";
+    console.log("PREDICTION OUTPUT:", output);
+    console.log("RESULT HTML UPDATED");
+    result.innerHTML = "<h3>Predicting water availability...</h3>";
+
+    try {
+        const response = await fetch(API_URL + "/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        if (!response.ok) {
+            throw new Error("Prediction failed: " + response.status);
+        }
+
+        const output = await response.json();
+
+        result.innerHTML = `
+            <h3>Prediction Result</h3>
+            <p>District: ${output.district}</p>
+            <p>Water Availability: ${output.predicted_availability}%</p>
+            <p>Water Status: ${output.water_status}</p>
+            <p>Scarcity Risk: ${output.scarcity_risk}</p>
+            <p>Explanation: ${output.explanation}</p>
+            <p>Suggestion: ${output.suggestion}</p>
+        `;
+
+    } catch (error) {
+        result.innerHTML = "Error: " + error.message;
+    } finally {
+        button.disabled = false;
+        button.textContent = "Predict Water Availability";
+    }
+}
+
+async function predictWater() {
+    const result = document.getElementById("result");
+    const button = document.getElementById("predictBtn");
+
+    const data = {
+        district: document.getElementById("district").value,
+        rainfall: Number(document.getElementById("rainfall").value),
+        groundwater: Number(document.getElementById("groundwater").value),
+        storage: Number(document.getElementById("storage").value),
+        demand: Number(document.getElementById("demand").value)
+    };
+
+    button.disabled = true;
+    button.textContent = "Predicting...";
+    result.style.display = "block";
+    result.innerHTML = "<h3>Predicting water availability...</h3>";
+
+    try {
+        const response = await fetch(API_URL + "/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        if (!response.ok) {
+            throw new Error("Prediction failed: " + response.status);
+        }
+
+        const output = await response.json();
+
+        result.innerHTML = `
+            <h3>Prediction Result</h3>
+            <p>District: ${output.district}</p>
+            <p>Water Availability: ${output.predicted_availability}%</p>
+            <p>Water Status: ${output.water_status}</p>
+            <p>Scarcity Risk: ${output.scarcity_risk}</p>
+            <p>Explanation: ${output.explanation}</p>
+            <p>Suggestion: ${output.suggestion}</p>
+        `;
+
+    } catch (error) {
+        result.innerHTML = "Error: " + error.message;
+    } finally {
+        button.disabled = false;
+        button.textContent = "Predict Water Availability";
+    }
+}
+
+
+
+
+
+async function loadHistory() {
+    const history = document.getElementById("history");
+    history.textContent = "Loading history...";
+
+    try {
+        const response = await fetch(API_URL + "/history");
+
+        if (!response.ok) {
+            throw new Error("History request failed");
+        }
+
+        const data = await response.json();
+        history.innerHTML = "";
+
+        if (!data.prediction_history ||
+            data.prediction_history.length === 0) {
+            history.textContent = "No history found.";
+            return;
+        }
+
+        data.prediction_history.forEach(item => {
+            const p = document.createElement("p");
+            p.textContent =
+                "District: " + item[1] +
+                " | Availability: " + item[6] + "%" +
+                " | Risk: " + item[7];
+
+            history.appendChild(p);
+        });
+
+    } catch (error) {
+        history.textContent = "History Error: " + error.message;
+    }
+}
+
+async function sendChat() {
+    const input = document.getElementById("chatQuestion");
+    const messages = document.getElementById("chatMessages");
+    const question = input.value.trim();
+
+    if (!question) return;
+
+    const userMessage = document.createElement("p");
+    userMessage.textContent = "You: " + question;
+    messages.appendChild(userMessage);
+
+    input.value = "";
+
+    try {
+        const response = await fetch(API_URL + "/chat", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({question: question})
+        });
+
+        if (!response.ok) {
+            throw new Error("Chat request failed");
+        }
+
+        const data = await response.json();
+
+        const botMessage = document.createElement("p");
+        botMessage.textContent = "Bot: " + data.answer;
+        messages.appendChild(botMessage);
+
+    } catch (error) {
+        const botMessage = document.createElement("p");
+        botMessage.textContent = "Bot: Unable to connect to server.";
+        messages.appendChild(botMessage);
+    }
+}
+</script>
+
+</body>
+</html>

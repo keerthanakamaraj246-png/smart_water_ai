@@ -1,0 +1,11 @@
+District,Rainfall_mm,Groundwater_Level_m,Water_Storage_Percent,Water_Demand_MLD,Water_Availability_Percent
+Mayiladuthurai,850,12,75,100,80
+Mayiladuthurai,600,15,60,110,65
+Mayiladuthurai,400,18,45,120,50
+Mayiladuthurai,300,22,30,130,35
+Mayiladuthurai,950,10,85,95,90
+Chennai,1200,8,70,150,65
+Coimbatore,900,10,80,90,85
+Madurai,750,14,55,110,60
+Salem,800,16,50,95,55
+Trichy,850,13,65,100,70
